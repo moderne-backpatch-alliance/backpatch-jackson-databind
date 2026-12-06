@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.15.4.1-backpatch-00024
+release: 2.15.4.1-backpatch-00025
 baseline: v2.15.4+backpatch.baseline
 fixes:
   - cve: CVE-2026-18401
@@ -197,12 +197,11 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00024 (backpatch-jackson-databind@1c87599).
+    note: Carried from 2.15.4.1-backpatch-00024; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00024 (backpatch-jackson-databind@1c87599).
 tests:
-  commit: 1c875998b99ee5442ccf54c41a11a6396dd71b65
-  command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
-  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jackson-databind-2.15.4.1-backpatch-00024-tests.zip
-  report_sha256: 5dade0013b86fc07668b89357db9390107776866b7d3fc1c66495fe957952d3b
+  commit: 7bf96c48b05594665eaf6e5ddb6f174fb7d9459c
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: carried, see the evidence of the release named in the note
   result: pass
-  note: "3984 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Suite run with TZ=UTC: SqlDateSerializationTest#testSqlDateConfigOverride formats a local-midnight java.sql.Date in GMT and is a day off east of UTC; upstream's CI and the weekend's Linux runs use UTC."
+  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-12-06-jackson-2.15: a tooling update of moderne-backpatch-alliance/backpatch-jackson-bom at v2.15.4.1-backpatch-00024, whose .backpatch/patch-evidence.yaml says what ran"
