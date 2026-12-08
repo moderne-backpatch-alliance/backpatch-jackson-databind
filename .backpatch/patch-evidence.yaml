@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.12.7.2.1-backpatch-00012
+release: 2.12.7.2.1-backpatch-00013
 baseline: v2.12.7.2+backpatch.baseline
 fixes:
   - cve: CVE-2025-49128
@@ -98,12 +98,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.12.7.2; fixed at 2.12.7.2.1-backpatch-00012 (backpatch-jackson-databind@2ed5b5f).
+    note: Carried from 2.12.7.2.1-backpatch-00012; ported onto 2.12.7.2; fixed at 2.12.7.2.1-backpatch-00012 (backpatch-jackson-databind@2ed5b5f).
+  - cve: CVE-2026-83557
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/eb3b7fc0f9c0d27f471550ac3316b17d1987388f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-83557
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/commit/e05ef85
+    basis: backport
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.12.7.2; fixed at 2.12.7.2.1-backpatch-00013 (backpatch-jackson-databind@e05ef85).
 tests:
-  commit: 2ed5b5fa6e58ed9805ec84fe2fcd3bdaafdbadc2
+  commit: e05ef858fe603dc3af0635e37a7b45a96f515213
   command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jackson-databind-2.12.7.2.1-backpatch-00012-tests.zip
-  report_sha256: 7bf42abfa5f4c4eb607a916c283c2201ab09411a1a31fb73823770a6dc2ef0c0
+  report: jackson-databind-2.12.7.2.1-backpatch-00013-tests.zip
+  report_sha256: 1189c683fc8c9dd81f771e63b74ff02cb3de27e78c01f6e4351997c6774b37ff
   result: pass
-  note: 2640 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
+  note: 2641 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
