@@ -1,0 +1,29 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 2.17.3.1-backpatch-00002
+baseline: v2.17.3+backpatch.baseline
+fixes:
+  - cve: CVE-2026-18401
+    upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/b0c428e6f993e1b5ece5c1c3cb2523e887cd52cf
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-18401
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-core/commit/46abc74
+    basis: backport
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-core
+    note: Carried from 2.17.3.1-backpatch-00001; ported onto 2.17.3; fixed at 2.17.3.1-backpatch-00001 (backpatch-jackson-core@46abc74).
+  - cve: CVE-2026-19032
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/cc6756b61ed90b6b9227f670e0408d5d9bd48551
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-19032
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/commit/cbb0770
+    basis: backport
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.17.3; fixed at 2.17.3.1-backpatch-00002 (backpatch-jackson-databind@cbb0770).
+tests:
+  commit: cbb0770910b01eb5e6157d4cba5bbbae5ccdd801
+  command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: jackson-databind-2.17.3.1-backpatch-00002-tests.zip
+  report_sha256: 3006851f4350780f1c7fdec6900cb05063049bb193c6fd3953edffd981437916
+  result: pass
+  note: "4026 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Suite run with TZ=UTC: SqlDateSerializationTest#testSqlDateConfigOverride formats a local-midnight java.sql.Date in GMT and is a day off east of UTC; upstream's CI and the weekend's Linux runs use UTC."
