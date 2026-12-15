@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.16.2.1-backpatch-00006
+release: 2.16.2.1-backpatch-00007
 baseline: v2.16.2+backpatch.baseline
 fixes:
   - cve: CVE-2026-18401
@@ -50,12 +50,20 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.16.2; fixed at 2.16.2.1-backpatch-00006 (backpatch-jackson-databind@8374240).
+    note: Carried from 2.16.2.1-backpatch-00006; ported onto 2.16.2; fixed at 2.16.2.1-backpatch-00006 (backpatch-jackson-databind@8374240).
+  - cve: CVE-2026-59888
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/c7c678360624da5bc7eed2152789fa522880db9d
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59888
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/commit/672b5c9
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.16.2; fixed at 2.16.2.1-backpatch-00007 (backpatch-jackson-databind@672b5c9).
 tests:
-  commit: 83742403dcb21e4cfe8dfe65fbd9613601bc8fba
+  commit: 672b5c9d21b1d2cb2c885f805b29978fd9de4229
   command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jackson-databind-2.16.2.1-backpatch-00006-tests.zip
-  report_sha256: 02d49b61e0ae898d2bc77d1b6b97e3b437d91a9199894d47764452b8b9e83dcb
+  report: jackson-databind-2.16.2.1-backpatch-00007-tests.zip
+  report_sha256: 83d2c93ddfb030ae144ac3ef8f2fcc81672aa53b466fc9d148bc147fbe835919
   result: pass
-  note: "4002 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Suite run with TZ=UTC: SqlDateSerializationTest#testSqlDateConfigOverride formats a local-midnight java.sql.Date in GMT and is a day off east of UTC; upstream's CI and the weekend's Linux runs use UTC."
+  note: "4002 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. CVE-2026-59888's test com.fasterxml.jackson.databind.records.RecordIgnoreNamingStrategy5974Test needs a newer JDK than the build: on 17.0.16-zulu it passes against this build's classes (3 tests, 0 failed) and fails against the classes just below the fix (3 tests, 1 failed); both runs are in the report. Suite run with TZ=UTC: SqlDateSerializationTest#testSqlDateConfigOverride formats a local-midnight java.sql.Date in GMT and is a day off east of UTC; upstream's CI and the weekend's Linux runs use UTC."
