@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.10.5.1.1-backpatch-00002
+release: 2.10.5.1.1-backpatch-00003
 baseline: v2.10.5.1+backpatch.baseline
 fixes:
   - cve: CVE-2020-28491
@@ -18,12 +18,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.10.5.1; fixed at 2.10.5.1.1-backpatch-00002 (backpatch-jackson-databind@144e6d0).
+    note: Carried from 2.10.5.1.1-backpatch-00002; ported onto 2.10.5.1; fixed at 2.10.5.1.1-backpatch-00002 (backpatch-jackson-databind@144e6d0).
+  - cve: CVE-2021-46877
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/3ccde7d938fea547e598fdefe9a82cff37fed5cb
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2021-46877
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/compare/a2d6697~1...16b93cd
+    basis: backport
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.10.5.1; fixed at 2.10.5.1.1-backpatch-00003 (backpatch-jackson-databind@a2d6697..16b93cd).
 tests:
-  commit: 144e6d030dc3da6a9fb2790cb8f8b8f59e7b79ee
+  commit: 16b93cd0866c377b47bbcec9be9027c518a21e3d
   command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jackson-databind-2.10.5.1.1-backpatch-00002-tests.zip
-  report_sha256: bc3de1c19f374b78ba09c5ec0cdb1c25f6b9a58650ea3a98800fe8464844ad2e
+  report: jackson-databind-2.10.5.1.1-backpatch-00003-tests.zip
+  report_sha256: ab1398623987b8d80c219f217ed1da3fa80a2a20e3e6dbe6b36e0a3d35559c18
   result: pass
-  note: "2270 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Suite run with TZ=UTC: SqlDateSerializationTest#testSqlDateConfigOverride formats a local-midnight java.sql.Date in GMT and is a day off east of UTC; upstream's CI and the weekend's Linux runs use UTC."
+  note: "2272 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Suite run with TZ=UTC: SqlDateSerializationTest#testSqlDateConfigOverride formats a local-midnight java.sql.Date in GMT and is a day off east of UTC; upstream's CI and the weekend's Linux runs use UTC."
