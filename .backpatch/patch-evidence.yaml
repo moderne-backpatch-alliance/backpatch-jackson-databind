@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.20.2.1-backpatch-00013
+release: 2.20.2.1-backpatch-00014
 baseline: v2.20.2+backpatch.baseline
 fixes:
   - cve: CVE-2026-18401
@@ -106,12 +106,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
-    note: New in this release; ported onto 2.20.2; fixed at 2.20.2.1-backpatch-00013 (backpatch-jackson-core@27384ac).
+    note: Carried from 2.20.2.1-backpatch-00013; ported onto 2.20.2; fixed at 2.20.2.1-backpatch-00013 (backpatch-jackson-core@27384ac).
+  - cve: CVE-2026-89425
+    upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/211cf2c5d91abbec38067f37efc1363cd4e88ee3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-89425
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-core/commit/fc4d7a9
+    basis: backport
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-core
+    note: New in this release; ported onto 2.20.2; fixed at 2.20.2.1-backpatch-00014 (backpatch-jackson-core@fc4d7a9).
 tests:
-  commit: 351c65079a28fd7c37e24565a089d88c5a0df684
+  commit: 5de433abd2bd8ef3f41c2603f6838f2bed0d8ca8
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-core-2.20.2.1-backpatch-00013-tests.zip
-  report_sha256: b34874cefe5a3b85fa734f869e945dfd5103e28bd05e712bf7a3c75777305d56
+  report: jackson-core-2.20.2.1-backpatch-00014-tests.zip
+  report_sha256: b9094537dddf48d6b0858efd52eeac5f40f38e5093f5a8b99a978d7ab8c66bdd
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-89407 carried by moderne-backpatch-alliance/backpatch-jackson-core at v2.20.2.1-backpatch-00013, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-89425 carried by moderne-backpatch-alliance/backpatch-jackson-core at v2.20.2.1-backpatch-00014, whose .backpatch/patch-evidence.yaml records the tests that ran
