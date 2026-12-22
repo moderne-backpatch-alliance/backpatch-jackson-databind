@@ -951,14 +951,14 @@ public class GenericTypeIdParameterValidationTest extends BaseMapTest
                     .build();
             InvalidTypeIdException e = null;
             try {
-                mapper.readValue(a2q("{'value':['[Ljava.util.Date;',[0]]}"),
+                mapper.readValue(a2q("{'value':['[Ljava.lang.StringBuilder;',['x']]}"),
                     ObjectValueWrapper.class);
                 fail(String.valueOf(rule));
             } catch (InvalidTypeIdException caught) {
                 e = caught;
             }
             verifyException(e, "denied resolution of contained type");
-            verifyException(e, "java.util.Date");
+            verifyException(e, "java.lang.StringBuilder");
         }
     }
 
