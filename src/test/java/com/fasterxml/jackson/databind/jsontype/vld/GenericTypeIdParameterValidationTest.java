@@ -880,10 +880,10 @@ public class GenericTypeIdParameterValidationTest
                     .polymorphicTypeValidator(b.build())
                     .build();
             InvalidTypeIdException e = assertThrows(String.valueOf(rule), InvalidTypeIdException.class,
-                    () -> mapper.readValue(a2q("{'value':['[Ljava.util.Date;',[0]]}"),
+                    () -> mapper.readValue(a2q("{'value':['[Ljava.lang.StringBuilder;',['x']]}"),
                             ObjectValueWrapper.class));
             verifyException(e, "denied resolution of contained type");
-            verifyException(e, "java.util.Date");
+            verifyException(e, "java.lang.StringBuilder");
         }
     }
 
