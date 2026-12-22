@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.11.4.1-backpatch-00019
+release: 2.11.4.1-backpatch-00020
 baseline: v2.11.4+backpatch.baseline
 fixes:
   - cve: CVE-2020-36518
@@ -154,12 +154,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00019 (backpatch-jackson-databind@2e2b7de).
+    note: Carried from 2.11.4.1-backpatch-00019; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00019 (backpatch-jackson-databind@2e2b7de).
+  - cve: CVE-2026-110879
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/compare/9e7c79ca2731d5c95e3d505110427435c02d9868~1...fb385e584ea99629baf2649ba7d4741b9afa1415
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-110879
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/compare/1b5d952~1...4468843
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00020 (backpatch-jackson-databind@1b5d952..4468843).
 tests:
-  commit: 2e2b7de9a0c960ec457966302b63756265a8a4eb
+  commit: 44688437dd04d2d8a2d2c50cd4ff5f27780de7d8
   command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jackson-databind-2.11.4.1-backpatch-00019-tests.zip
-  report_sha256: 31d4f21ef5a7ddf14ea1e8b6fb06da08d7900e7527ae4274ca080f75c4c6f8a2
+  report: jackson-databind-2.11.4.1-backpatch-00020-tests.zip
+  report_sha256: ce6ab32e72363b34a6e4152f0377fa216dcd681c5f26b6a85250f73a0e12b3b1
   result: pass
-  note: "2444 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Suite run with TZ=UTC: SqlDateSerializationTest#testSqlDateConfigOverride formats a local-midnight java.sql.Date in GMT and is a day off east of UTC; upstream's CI and the weekend's Linux runs use UTC."
+  note: "2491 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. 7 of 12 of CVE-2026-110879's tests fail without the fix and pass with it (BasicPTVWithArraysTest#testNumberArrayAccepted, ResolvedContentTypeValidation6496Test#testApprovedBaseType, ResolvedContentTypeValidation6496Test#testApprovedContentType, ...). Suite run with TZ=UTC: SqlDateSerializationTest#testSqlDateConfigOverride formats a local-midnight java.sql.Date in GMT and is a day off east of UTC; upstream's CI and the weekend's Linux runs use UTC."
