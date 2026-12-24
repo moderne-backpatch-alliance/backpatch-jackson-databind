@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.10.5.1.1-backpatch-00020
+release: 2.10.5.1.1-backpatch-00021
 baseline: v2.10.5.1+backpatch.baseline
 fixes:
   - cve: CVE-2020-28491
@@ -50,7 +50,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
-    note: Carried from 2.10.5.1.1-backpatch-00006; ported onto 2.10.5.1; fixed at 2.10.5.1-backpatch-00006 (backpatch-jackson-core@e9f9f8a..5a25bbe).
+    note: Carried from 2.10.5.1.1-backpatch-00006; a superseded fix, ported onto 2.10.5.1 at 2.10.5.1-backpatch-00006 (backpatch-jackson-core@e9f9f8a..5a25bbe).
   - cve: CVE-2025-52999
     upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/54f78a9cff5e3bace1cf8042ac1b4c3785dc9f5e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-52999
@@ -58,7 +58,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
-    note: Carried from 2.10.5.1.1-backpatch-00007; ported onto 2.10.5.1; fixed at 2.10.5.1-backpatch-00007 (backpatch-jackson-core@6404d26).
+    note: Carried from 2.10.5.1.1-backpatch-00007; a superseded fix, ported onto 2.10.5.1 at 2.10.5.1-backpatch-00007 (backpatch-jackson-core@6404d26).
   - cve: CVE-2026-19032
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/cc6756b61ed90b6b9227f670e0408d5d9bd48551
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-19032
@@ -122,7 +122,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
-    note: Carried from 2.10.5.1.1-backpatch-00015; ported onto 2.10.5.1; fixed at 2.10.5.1-backpatch-00015 (backpatch-jackson-core@9b5422d).
+    note: Carried from 2.10.5.1.1-backpatch-00015; a superseded fix, ported onto 2.10.5.1 at 2.10.5.1-backpatch-00015 (backpatch-jackson-core@9b5422d).
   - cve: CVE-2026-77310
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/2fc7bd9057dd051d7dea0e5fcad89822d0fa5ebd
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-77310
@@ -138,7 +138,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
-    note: Carried from 2.10.5.1.1-backpatch-00017; ported onto 2.10.5.1; fixed at 2.10.5.1-backpatch-00017 (backpatch-jackson-core@7978eae).
+    note: Carried from 2.10.5.1.1-backpatch-00017; a superseded fix, ported onto 2.10.5.1 at 2.10.5.1-backpatch-00017 (backpatch-jackson-core@7978eae).
   - cve: CVE-2026-91776
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/2870d1d6dc1b7e1c07ee11dd5b04ab71cddbb577
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-91776
@@ -162,12 +162,48 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.10.5.1; fixed at 2.10.5.1.1-backpatch-00020 (backpatch-jackson-databind@3c1149b..6fc19ae).
+    note: Carried from 2.10.5.1.1-backpatch-00020; ported onto 2.10.5.1; fixed at 2.10.5.1.1-backpatch-00020 (backpatch-jackson-databind@3c1149b..6fc19ae).
+  - cve: CVE-2025-49128
+    upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/b89098e400be712102f6bee5393e8af259bf7737
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-49128
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-core/commit/7427b85
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-core
+      - com.fasterxml.jackson.jr:jackson-jr-all
+    note: New in this release; ported onto 2.10.5.1; fixed at 2.10.5.1-backpatch-00021 (backpatch-jackson-core@7427b85).
+  - cve: CVE-2025-52999
+    upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/54f78a9cff5e3bace1cf8042ac1b4c3785dc9f5e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-52999
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-core/commit/7427b85
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-core
+      - com.fasterxml.jackson.jr:jackson-jr-all
+    note: New in this release; ported onto 2.10.5.1; fixed at 2.10.5.1-backpatch-00021 (backpatch-jackson-core@7427b85).
+  - cve: CVE-2026-68494
+    upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/4cdd529749da396cc7edf6d4a2aad41d47902641
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-68494
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-core/commit/7427b85
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-core
+      - com.fasterxml.jackson.jr:jackson-jr-all
+    note: New in this release; ported onto 2.10.5.1; fixed at 2.10.5.1-backpatch-00021 (backpatch-jackson-core@7427b85).
+  - cve: CVE-2026-89425
+    upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/211cf2c5d91abbec38067f37efc1363cd4e88ee3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-89425
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-core/commit/7427b85
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-core
+      - com.fasterxml.jackson.jr:jackson-jr-all
+    note: New in this release; ported onto 2.10.5.1; fixed at 2.10.5.1-backpatch-00021 (backpatch-jackson-core@7427b85).
 tests:
-  commit: 6fc19ae3a6745ab065f80b13b2fadb568422de9f
-  command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
-  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jackson-databind-2.10.5.1.1-backpatch-00020-tests.zip
-  report_sha256: 0614ef0f5198d9b174727d1610ad3d10d92250a481392a7cbdc0cb881a3880a9
+  commit: b26aa738eec5d1e8574686b306d7d557d0052723
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: jackson-core-2.10.5.1-backpatch-00021-tests.zip
+  report_sha256: 7319ba8708c3959dd9f9899ba10207b0f2cdaa768746ee6a877d4e3207245c12
   result: pass
-  note: "2371 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Suite run with TZ=UTC: SqlDateSerializationTest#testSqlDateConfigOverride formats a local-midnight java.sql.Date in GMT and is a day off east of UTC; upstream's CI and the weekend's Linux runs use UTC."
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2025-49128 carried by moderne-backpatch-alliance/backpatch-jackson-core at v2.10.5.1-backpatch-00021, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2025-52999 carried by moderne-backpatch-alliance/backpatch-jackson-core at v2.10.5.1-backpatch-00021, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-68494 carried by moderne-backpatch-alliance/backpatch-jackson-core at v2.10.5.1-backpatch-00021, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-89425 carried by moderne-backpatch-alliance/backpatch-jackson-core at v2.10.5.1-backpatch-00021, whose .backpatch/patch-evidence.yaml records the tests that ran
